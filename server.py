@@ -17,9 +17,9 @@ load_dotenv(".env")
 logger = logging.getLogger(__name__)
 
 # STATIC_KEY for bearer token
-static_token = os.getenv("STATIC_KEY")
+static_token = os.getenv("AUTH_KEY")
 if not static_token:
-    logger.warning("STATIC_KEY not set in .env. Authentication may fail.")
+    logger.warning("AUTH_KEY not set in .env. Authentication may fail.")
 
 # Configure authentication
 # StaticTokenVerifier expects a dict mapping token strings to token metadata
@@ -28,7 +28,7 @@ if static_token:
     auth_verifier = StaticTokenVerifier(
         tokens={
             static_token: {
-                "client_id": "selenium_client",
+                "client_id": "selenium_mcp_client",
                 "scopes": ["all"],
             }
         }
@@ -47,20 +47,9 @@ mcp_server = FastMCP(
 app = mcp_server.http_app(path="/api/mcp")
 
 if __name__ == "__main__":
-    ssl_config = {}
-    if os.path.exists("key.pem") and os.path.exists("cert.pem"):
-        ssl_config = {
-            "ssl_keyfile": "key.pem",
-            "ssl_certfile": "cert.pem",
-        }
-        logger.info("SSL certificates found. Starting server over HTTPS.")
-    else:
-        logger.info("SSL certificates not found. Starting server over HTTP.")
-
     mcp_server.run(
         transport="http",
         host="0.0.0.0",
         port=8000,
         path="/api/mcp",
-        uvicorn_config=ssl_config,
     )

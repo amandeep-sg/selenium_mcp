@@ -12,6 +12,12 @@
 This server is implemented in python to bridge the gap between the AI Assistant or (custom MCP clients) and Selenium Webdrivers. It exposes selenium webdriver functionalities as MCP tools allowing AI assistanct/MCP clients to user them to perform task for web automation, web testing or web scraping.
 
 ## Release Notes
+
+### Version 3.0.0 - Release 19 April 2026
+In this version, we have added new tools to get the list of urls from the webpage.
+1. Seperated MCP client and MCP server. Go to [dev setup](#dev-setup) for more detail.
+2. Added static token verification for MCP client and MCP server. 
+3. **Bug Fix**: Added handeing for in the get_list_of_urls tool for None, False, 0, empty strings ""
 ### Version 2.0.1 - Release 11 April 2026
 In this version, minor enhancements are made in error code, return types and readme file
 1. Retun type changes from Union[None, dict], int, bool to str in 
@@ -88,16 +94,18 @@ Install dependencies
 pip install -r requirements.txt
 ```
 
+Create .env file and add AUTH_KEY variable. You can set it to anything ex "hello_world"
+```bash
+AUTH_KEY={your_auth_key}
+```
+
 Run the server
 ```bash
 python server.py
 ```
-
-The package comes with a lightweight MCP client using Google GenAI SDK to test the server. It is implemented in `server.py` file. To use it, you need to have a Google GenAI API key. Set it in the `.env` file as `GEMINI_API_KEY={your_api_key}`.
-
-Run the client
+Run client
 ```bash
-python server.py
+python client.py
 ```
 
 # Architecture

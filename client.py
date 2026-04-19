@@ -19,14 +19,14 @@ logger = logging.getLogger(__name__)
 
 # Get API keys and tokens from env variables
 gemini_api_key = os.getenv("GEMINI_API_KEY")
-static_token = os.getenv("STATIC_KEY")
+static_token = os.getenv("AUTH_KEY")
 
 import httpx
 from fastmcp.client.transports.http import StreamableHttpTransport
 
 ## MCP client using HTTPS and Bearer Token
 # Change this URL to your deployed server URL
-mcp_server_url = "https://localhost:8000/api/mcp"
+mcp_server_url = "http://localhost:8000/api/mcp"
 auth = BearerAuth(token=static_token) if static_token else None
 
 
@@ -53,13 +53,13 @@ async def main():
         logger.info("MCP client connected")
         try:
             response = await gemini_client.aio.models.generate_content(
-                model="gemini-3.1-flash-lite-preview",
-                contents="Open https://sbi.bank.in/web/sbi-in-the-news/procurement-news and return the list of pdf urls.",
+                model="gemini-3-flash-preview",
+                contents="Open https://sbi.bank.in/web/sbi-in-the-news/procurement-news and the close the driver",
                 config=genai.types.GenerateContentConfig(
                     temperature=0,
                     tools=[mcp_client.session],  # Pass the FastMCP client session
                     automatic_function_calling=genai.types.AutomaticFunctionCallingConfig(
-                        maximum_remote_calls=5  # Increase from default
+                        maximum_remote_calls=10  # Increase from default
                     ),
                     response_mime_type="application/json",
                     response_json_schema=URLS.model_json_schema(),

@@ -98,23 +98,20 @@ async def get_element_screenshot(xpath: str, ctx: Context) -> str:
     description="get all urls from the current webpage",
     tags={"get webpage", "browser automation"},
 )
-async def get_list_of_urls(
-    ctx: Context,
-    type: Annotated[
-        str, "filter to apply on urls using 'in' operator. By default none"
-    ] = None,
-) -> Union[dict, str]:
+async def get_list_of_urls(ctx: Context, file_type: str = None) -> Union[dict, str]:
     try:
         driver = get_driver()
         links = driver.find_elements(By.TAG_NAME, "a")
         urls = []
         for link in links:
             urls.append(link.get_attribute("href"))
-        if type:
-            urls = [url for url in urls if type in url]
-        logger.info(f"count of urls: {len(urls)}")
-        logger.info({"links": urls})
+
+        ## check url for file type
+        if file_type:
+            urls = [url for url in list(filter(None, urls)) if file_type in url]
+
+        logger.info(f"count of urls: {len(urls)} of type {file_type}")
         return {"links": urls}
     except Exception as e:
-        logger.error(f"Failed to get list of urls: {e}")
-        return f"Failed to get list of urls. Error: {e}"
+        logger.error(f"Failed to get list of urls of type {file_type}. Error: {e}")
+        return f"Failed to get list of urls of type {file_type}. Error: {e}"
