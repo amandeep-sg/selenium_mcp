@@ -26,7 +26,8 @@ from fastmcp.client.transports.http import StreamableHttpTransport
 
 ## MCP client using HTTPS and Bearer Token
 # Change this URL to your deployed server URL
-mcp_server_url = "http://localhost:8000/api/mcp"
+mcp_server_url = "http://localhost:8080/api/mcp"
+
 auth = BearerAuth(token=static_token) if static_token else None
 
 
@@ -53,7 +54,7 @@ async def main():
         logger.info("MCP client connected")
         try:
             response = await gemini_client.aio.models.generate_content(
-                model="gemini-3-flash-preview",
+                model="gemini-3.1-flash-lite-preview",
                 contents="Open https://sbi.bank.in/web/sbi-in-the-news/procurement-news and the close the driver",
                 config=genai.types.GenerateContentConfig(
                     temperature=0,

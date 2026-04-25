@@ -47,9 +47,12 @@ mcp_server = FastMCP(
 app = mcp_server.http_app(path="/api/mcp")
 
 if __name__ == "__main__":
+    # Cloud Run provides the port via the PORT environment variable
+    port = int(os.getenv("PORT", 8080))
+    logger.info(f"Starting MCP server on http://0.0.0.0:{port}/api/mcp")
     mcp_server.run(
         transport="http",
         host="0.0.0.0",
-        port=8000,
+        port=port,
         path="/api/mcp",
     )

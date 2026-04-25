@@ -2,6 +2,7 @@ import logging
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
+from webdriver_manager.chrome import ChromeDriverManager
 from fastmcp.tools import tool
 from fastmcp import Context
 
@@ -9,21 +10,24 @@ logger = logging.getLogger(__name__)
 
 global _driver
 
+chrome_binary = "/usr/local/bin/chrome-headless-shell"
 
 # options
 options = Options()
+options.binary_location = chrome_binary
 options.add_argument("--headless")
 options.add_argument("--no-sandbox")
 options.add_argument("--disable-dev-shm-usage")
 options.add_argument("--disable-gpu")
 options.add_argument("--start-maximized")
+options.add_argument("--remote-allow-origins=*")
 options.add_argument("--accept-insecure-certs")
 options.enable_bidi = True
 
 # services
-service = Service()
 service = webdriver.ChromeService(
-    service_args=["--log-level=DEBUG"], log_output="webdriver_logs.log"
+    service_args=["--log-level=DEBUG"],
+    log_output="webdriver_logs.log",
 )
 
 
