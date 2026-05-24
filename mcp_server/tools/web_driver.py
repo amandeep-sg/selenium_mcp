@@ -1,4 +1,3 @@
-import logging
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
@@ -6,9 +5,13 @@ from webdriver_manager.chrome import ChromeDriverManager
 from fastmcp.tools import tool
 from fastmcp import Context
 
+# internal modules
+from utils.logger import logging
+
+
 logger = logging.getLogger(__name__)
 
-global _driver
+_driver = None
 
 chrome_binary = "/usr/local/bin/chrome-headless-shell"
 
@@ -34,6 +37,10 @@ service = webdriver.ChromeService(
 @tool(
     description="create instance of chrome webdriver",
     tags={"manage webdriver", "chrome"},
+    annotations={
+        "title": "Create instance of chrome webdriver",
+        "openWorldHint": True,
+    },
 )
 async def initialize_driver(ctx: Context):
     global _driver
@@ -58,4 +65,9 @@ async def close_driver(ctx: Context):
 
 
 def get_driver():
+    if _driver is None:
+        logger.error("WebDriver not initialized")
+        raise RuntimeError(
+            "WebDriver not initialized. Please call 'initialize_driver' tool first."
+        )
     return _driver

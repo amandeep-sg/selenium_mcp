@@ -12,15 +12,25 @@ RUN apt-get update && apt-get install -y \
     gnupg \
     unzip \
     curl \
+    # Install Chrome dependencies
+    libglib-2.0 \
+    libnspr4\
+    libnss3\
+    libgtk-3-0\
+    libgbm1\
+    libasound2\
     && rm -rf /var/lib/apt/lists/*
 
-# Download and install Chrome Headless Shell
+# Download and install Chrome Headless Shell (correct Linux version)
 RUN wget -q -O /tmp/chrome-headless-shell.zip \
-    https://storage.googleapis.com/chrome-for-testing-public/148.0.7778.56/mac-arm64/chromedriver-mac-arm64.zip \
-    && unzip /tmp/chrome-headless-shell.zip -d /opt/chrome-headless-shell \
+    https://storage.googleapis.com/chrome-for-testing-public/148.0.7778.56/linux64/chrome-headless-shell-linux64.zip \
+    && unzip /tmp/chrome-headless-shell.zip -d /opt/ \
     && rm /tmp/chrome-headless-shell.zip \
-    && ln -s /opt/chrome-headless-shell/chrome-headless-shell /usr/local/bin/chrome-headless-shell \
-    && ln -s /opt/chrome-headless-shell/chrome-headless-shell /usr/local/bin/google-chrome
+    && CHROME_BIN=$(find /opt -name "chrome-headless-shell" -type f) \
+    && chmod +x $CHROME_BIN \
+    && ln -s $CHROME_BIN /usr/local/bin/chrome-headless-shell \
+    && ln -s $CHROME_BIN /usr/local/bin/google-chrome \
+    && $CHROME_BIN --version
 
 # Set up working directory
 WORKDIR /app
@@ -39,4 +49,4 @@ COPY . .
 EXPOSE 8080
 
 # Command to run the application
-CMD ["python", "server.py"]
+CMD ["python", "-m", "uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8080"]

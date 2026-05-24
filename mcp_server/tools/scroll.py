@@ -1,7 +1,12 @@
-import logging
 from fastmcp.tools import tool
 from fastmcp import Context
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.action_chains import ActionChains
+
+# internal modules
 from tools.web_driver import get_driver
+from utils.logger import logging
+
 
 logger = logging.getLogger(__name__)
 
@@ -23,11 +28,9 @@ async def scroll_to_bottom(ctx: Context) -> bool:
             "(C)",
         ]
         for text in element_text:
-            elements = web_driver.driver.find_elements(
-                By.XPATH, f"//*[contains(text(),'{text}')]"
-            )
+            elements = driver.find_elements(By.XPATH, f"//*[contains(text(),'{text}')]")
             if len(elements) != 0:
-                ActionChains(web_driver.driver).move_to_element(elements[0]).perform()
+                ActionChains(driver).move_to_element(elements[0]).perform()
                 break
         return f"scrolled to the botton of the page {driver.current_url}"
     except Exception as e:

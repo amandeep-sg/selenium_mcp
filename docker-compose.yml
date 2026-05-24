@@ -7,3 +7,11 @@ services:
     environment:
       - PORT=8080
     container_name: selenium_mcp_server
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 8G
+        reservations:
+          cpus: "1.0"
+          memory: 4G

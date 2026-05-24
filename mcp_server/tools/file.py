@@ -1,10 +1,11 @@
-import logging
 from fastmcp.tools import tool
 from fastmcp import Context
 from selenium.webdriver.common.by import By
 
 # internal modules
 from tools.web_driver import get_driver
+from utils.logger import logging
+
 
 logger = logging.getLogger(__name__)
 

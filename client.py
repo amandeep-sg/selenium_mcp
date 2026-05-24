@@ -54,8 +54,8 @@ async def main():
         logger.info("MCP client connected")
         try:
             response = await gemini_client.aio.models.generate_content(
-                model="gemini-3.1-flash-lite-preview",
-                contents="Open https://sbi.bank.in/web/sbi-in-the-news/procurement-news and the close the driver",
+                model="gemini-3-pro-preview",
+                contents="Open https://sbi.bank.in/web/sbi-in-the-news/procurement-news and return the all the pdf urls from the webpage",
                 config=genai.types.GenerateContentConfig(
                     temperature=0,
                     tools=[mcp_client.session],  # Pass the FastMCP client session
@@ -66,7 +66,7 @@ async def main():
                     response_json_schema=URLS.model_json_schema(),
                 ),
             )
-            print(response)
+            print(response.text)
         except Exception as e:
             print(e)
             logger.error(e)

@@ -1,8 +1,9 @@
-import logging
 from fastmcp.tools import tool
 from fastmcp import Context
 
+# internal modules
 from tools.web_driver import get_driver
+from utils.logger import logging
 
 logger = logging.getLogger(__name__)
 
@@ -65,7 +66,7 @@ async def switch_browser_window_by_url(url: str, ctx: Context) -> str:
                 logger.info(f"Switched to tab with URL: {current}")
                 return f"Switched to tab with URL: {current}"  # stay on this tab ✅
         # no tab matched — go back to where we started
-        web_driver.driver.switch_to.window(original_handle)
+        driver.switch_to.window(original_handle)
         logger.error(f"Tab with URL '{url}' not found")
         return f"Tab with URL '{url}' not found"
     except Exception as e:

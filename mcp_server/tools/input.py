@@ -2,11 +2,12 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select
 from fastmcp.tools import tool
 from fastmcp import Context
-import logging
 from typing import List
 
 # internal modules
 from tools.web_driver import get_driver
+from utils.logger import logging
+
 
 logger = logging.getLogger(__name__)
 

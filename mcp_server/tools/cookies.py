@@ -1,8 +1,10 @@
-import logging
 from fastmcp.tools import tool
 from typing import Union, List
 from fastmcp import Context
+
+# internal modules
 from tools.web_driver import get_driver
+from utils.logger import logging
 
 logger = logging.getLogger(__name__)
 

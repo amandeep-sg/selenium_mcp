@@ -1,4 +1,3 @@
-import logging
 import base64
 from typing import Union, Annotated, List
 from fastmcp.tools import tool
@@ -10,6 +9,7 @@ import json
 
 # internal modules
 from tools.web_driver import get_driver
+from utils.logger import logging
 
 logger = logging.getLogger(__name__)
 

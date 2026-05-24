@@ -1,18 +1,15 @@
-import logging
 from fastmcp.tools import tool
 from fastmcp import Context
 from typing import Union, List, Dict, Any
 
 # internal modules
 from tools.web_driver import get_driver
+from utils.logger import logging
 
 logger = logging.getLogger(__name__)
 
 
-@tool(
-    description="accept alert on the webpage",
-    tags={"alert", "browser automation"},
-)
+@tool(description="accept alert on the webpage", tags={"alert", "browser automation"})
 async def accept_alert(ctx: Context) -> str:
     try:
         driver = get_driver()
@@ -25,10 +22,7 @@ async def accept_alert(ctx: Context) -> str:
         return f"Failed to accept alert: {e}"
 
 
-@tool(
-    description="dismiss alert on the webpage",
-    tags={"alert", "browser automation"},
-)
+@tool(description="dismiss alert on the webpage", tags={"alert", "browser automation"})
 async def dismiss_alert(ctx: Context) -> str:
     try:
         driver = get_driver()

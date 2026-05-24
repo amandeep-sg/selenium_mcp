@@ -1,14 +1,13 @@
-from tools.web_driver import get_driver
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from fastmcp.tools import tool
 from fastmcp import Context
 from typing import Union, List, Dict, Any
-import logging
 
 
 # internal modules
 from tools.web_driver import get_driver
+from utils.logger import logging
 
 logger = logging.getLogger(__name__)
 

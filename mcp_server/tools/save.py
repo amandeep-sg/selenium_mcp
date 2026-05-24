@@ -1,4 +1,3 @@
-import logging
 import base64
 from fastmcp.tools import tool
 from fastmcp import Context
@@ -6,6 +5,8 @@ from selenium.webdriver.common.print_page_options import PrintOptions
 
 # internal modules
 from tools.web_driver import get_driver
+from utils.logger import logging
+
 
 logger = logging.getLogger(__name__)
 
